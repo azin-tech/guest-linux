@@ -1229,7 +1229,16 @@ config ARCH_HAS_PTE_SPECIAL
 	bool
 
 config MAPPING_DIRTY_HELPERS
-        bool
+	bool "Dirty-tracking helpers for shared mappings"
+	help
+	  Build wp_shared_mapping_range() and
+	  clean_record_shared_mapping_range(), which write-protect the PTEs
+	  of a shared file or shmem mapping and record which pages were
+	  dirtied since. DRM_VMWGFX selects them; giving the symbol a prompt
+	  lets a kernel without that driver provide them to out-of-tree
+	  modules.
+
+	  If unsure, say N.
 
 config KMAP_LOCAL
 	bool
