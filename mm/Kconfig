@@ -1229,7 +1229,16 @@ config ARCH_HAS_PTE_SPECIAL
 	bool
 
 config MAPPING_DIRTY_HELPERS
-        bool
+	bool "Dirty-tracking helpers for shared mappings"
+	help
+	  Build wp_shared_mapping_range() and
+	  clean_record_shared_mapping_range(), which write-protect the PTEs
+	  of a shared file or shmem mapping and record which pages were
+	  dirtied since. DRM_VMWGFX selects them; giving the symbol a prompt
+	  lets a kernel without that driver provide them to out-of-tree
+	  modules.
+
+	  If unsure, say N.
 
 config KMAP_LOCAL
 	bool
@@ -1239,6 +1248,18 @@ config KMAP_LOCAL_NON_LINEAR_PTE_ARRAY
 
 config MEMFD_CREATE
 	bool "Enable memfd_create() system call" if EXPERT
+
+config MEMFD_ASHMEM_SHIM
+	bool "Memfd ashmem ioctl compatibility support"
+	depends on MEMFD_CREATE && SHMEM
+	help
+	  Answer the ashmem driver's ioctl commands on memfd file descriptors,
+	  as the Android Common Kernel does (its mm/memfd-ashmem-shim.c).
+	  Android 16 userspace uses memfd only on a kernel that answers
+	  ASHMEM_GET_SIZE on one, and otherwise falls back to /dev/ashmem,
+	  which upstream Linux removed in 5.18.
+
+	  Unless you are running Android, say N.
 
 config SECRETMEM
 	default y
