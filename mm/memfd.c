@@ -471,6 +471,10 @@ static struct file *alloc_file(const char *name, unsigned int flags)
 	}
 	if (IS_ERR(file))
 		return file;
+#ifdef CONFIG_MEMFD_ASHMEM_SHIM
+	if (!(flags & MFD_HUGETLB))
+		SHMEM_I(file_inode(file))->memfd = true;
+#endif
 	file->f_mode |= FMODE_LSEEK | FMODE_PREAD | FMODE_PWRITE;
 	file->f_flags |= O_LARGEFILE;
 
